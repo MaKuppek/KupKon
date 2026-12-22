@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KupKon</title>
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="himmel"></div>
+<div id="buehne"><canvas aria-label="3D-Ansicht des Teils"></canvas><svg id="lineal" aria-hidden="true" translate="no"></svg><div id="marken" translate="no"></div></div>
+<svg id="kreuz" translate="no" viewBox="-50 -50 100 100" role="group" aria-label="Koordinatensystem"></svg>
+<header class="glas">
+  <button id="logo" data-bereich="teil" title="Zum Start" translate="no">KupKon</button>
+  <nav>
+    <button data-bereich="teil">Teil</button>
+    <button data-bereich="statik">Statik</button>
+    <button data-bereich="dynamik">Dynamik</button>
+    <button data-bereich="rechner">Rechner</button>
+    <button data-bereich="urteil">Passt es?</button>
+    <button data-bereich="dfmea">DFMEA</button>
+    <button data-bereich="werkstoffe">Werkstoffe</button>
+    <button data-bereich="ablage">Ablage</button>
+  </nav>
+  <span id="titel"></span>
+  <button id="schnittknopf" title="Teil aufschneiden und hineinsehen">Schnitt</button>
+  <button id="skalaknopf" title="Maßskala in mm entlang X, Y und Z">Skala</button>
+  <button id="einpassen" title="Dreht und zoomt zurück, bis das ganze Teil zu sehen ist">Ansicht zurücksetzen</button>
+  <span class="kopfrechts"><button id="sprachknopf" class="rund sprache" aria-haspopup="menu" aria-expanded="false" title="Sprache"></button><button id="zahnrad" class="rund" aria-haspopup="menu" aria-expanded="false" title="Menü" aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
+</header>
+<div id="kopfmenue" class="glasliste menue" popover="auto" role="menu"></div>
+<aside id="links" class="glas"></aside>
+<main id="werk" hidden></main>
+<aside id="rechts" class="glas" hidden></aside>
+<div id="schnitt" class="glas" hidden></div>
+<div id="skala" class="glas" hidden></div>
+<div id="lauf" class="glas" role="status" hidden></div>
+<div id="meldung" role="alert"></div>
+<div id="tipp" hidden></div>
+<dialog id="dialog" class="glas"></dialog>
+<dialog id="frage" class="glas" role="alertdialog" aria-labelledby="fragetitel"></dialog>
+</body>
+</html>

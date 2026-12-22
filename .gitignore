@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+# Daten, Berichte und Build-Ergebnisse gehören nicht ins Repo
+Ablage/*
+!Ablage/.gitkeep
+dist/
+*.AppImage
+*.db
+*.step
+*.stp
+*.STEP
+*.STP
+# lokale, nicht öffentliche Dateien
+app/tcm_werkstoffe.json
+werkzeuge/werkstoffe_aus_tcm.sh
+PROMPT.md

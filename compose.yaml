@@ -1,0 +1,24 @@
+name: kupkon
+services:
+  app:
+    build: .
+    image: kupkon
+    container_name: kupkon
+    ports: ["127.0.0.1:8106:8106"]
+    volumes:
+      - daten:/daten
+      - ${ABLAGE:-./Ablage}:/ablage  # Berichte; anderer Ort über die Datei .env, z. B. ABLAGE=/home/ich/Dokumente/Berichte
+    environment:
+      TZ: Europe/Berlin
+      ABLAGE_ANZEIGE: ${ABLAGE:-${PWD}/Ablage}
+    mem_limit: 8g
+    cpus: 4
+    pids_limit: 256
+    read_only: true
+    tmpfs: ["/tmp:size=256m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    restart: unless-stopped
+volumes:
+  daten:

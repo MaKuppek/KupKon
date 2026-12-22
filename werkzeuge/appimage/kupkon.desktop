@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=KupKon
+Comment=Festigkeit und FEM für Konstrukteure
+Comment[en]=Strength and FEM for design engineers
+Exec=AppRun
+Icon=kupkon
+Categories=Science;Engineering;
+Terminal=false

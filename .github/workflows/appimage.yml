@@ -1,0 +1,44 @@
+name: AppImage
+
+# Bei jedem Tag v… (z. B. v1.0.0): Tests laufen lassen, AppImage bauen und an ein Release hängen.
+# Von Hand über „Run workflow“: nur bauen, die AppImage liegt dann als Artefakt am Lauf.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bauen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests (wie lokal, im Container)
+        run: |
+          docker build -t kupkon .
+          docker run --rm --network none kupkon python -m pytest -q -p no:cacheprovider /tests
+
+      - name: AppImage bauen
+        run: docker run --rm -v "$PWD":/quelle -w /quelle python:3.13-slim-bookworm sh werkzeuge/appimage/bauen.sh
+
+      - name: Startet die AppImage?
+        run: |
+          mkdir -p /tmp/probe
+          DATEN=/tmp/probe/daten ABLAGE=/tmp/probe/ablage KUPKON_OHNE_BROWSER=1 timeout 120 dist/KupKon-x86_64.AppImage --appimage-extract-and-run &
+          for i in $(seq 1 90); do sleep 1; [ -f /tmp/probe/daten/port ] && curl -sf "http://127.0.0.1:$(cat /tmp/probe/daten/port)/api/start" >/dev/null && echo "läuft" && exit 0; done
+          echo "AppImage antwortet nicht"; exit 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KupKon-AppImage
+          path: dist/KupKon-x86_64.AppImage
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/KupKon-x86_64.AppImage
+          generate_release_notes: true

@@ -1,0 +1,13 @@
+[
+ {"name": "S235JR", "E": 210000, "nu": 0.3, "dichte": 7.85, "stufen": [[16, 235, 360], [40, 225, 360], [100, 215, 360], [150, 195, 350]], "quelle": "EN 10025-2 über cutworks.com und spawacz.waw.pl; Zugfestigkeit über 100 mm ungeprüft", "nummern": ["1.0038"]},
+ {"name": "S355J2", "E": 210000, "nu": 0.3, "dichte": 7.85, "stufen": [[16, 355, 470], [40, 345, 470], [63, 335, 470], [80, 325, 470], [100, 315, 470]], "quelle": "EN 10025-2 über spawacz.waw.pl", "nummern": ["1.0577", "1.0570"]},
+ {"name": "P265GH", "E": 210000, "nu": 0.3, "dichte": 7.85, "stufen": [[16, 265, 410], [40, 255, 410], [60, 245, 410]], "quelle": "EN 10028-2 über h2abc.com und boilersteel.com, normalgeglüht; Zugfestigkeit aus TCM", "nummern": ["1.0425"]},
+ {"name": "C45+N", "E": 210000, "nu": 0.3, "dichte": 7.85, "stufen": [[16, 340, 620], [100, 305, 580], [250, 275, 560]], "quelle": "EN 10083-2 über facts.kloeckner.de, normalgeglüht", "nummern": []},
+ {"name": "42CrMo4+QT", "E": 210000, "nu": 0.3, "dichte": 7.85, "stufen": [[16, 900, 1100], [40, 750, 1000], [100, 650, 900], [160, 550, 800], [250, 500, 750]], "quelle": "EN 10083-3 über Saarstahl-Datenblatt, vergütet, Stufen gelten für Durchmesser", "nummern": ["1.7225"]},
+ {"name": "1.4301 (V2A)", "E": 200000, "nu": 0.3, "dichte": 7.9, "stufen": [[160, 190, 500]], "quelle": "EN 10088-3 über Swiss-Steel-Datenblatt, lösungsgeglüht", "nummern": ["1.4301"]},
+ {"name": "1.4571 (V4A)", "E": 200000, "nu": 0.3, "dichte": 8.0, "stufen": [[160, 200, 500]], "quelle": "EN 10088-3 über agst-steel.de und Swiss-Steel-Datenblatt, lösungsgeglüht", "nummern": ["1.4571"]},
+ {"name": "EN AW-6082 T651", "E": 70000, "nu": 0.33, "dichte": 2.7, "stufen": [[12.5, 255, 300], [100, 240, 295], [150, 240, 275]], "quelle": "EN 485-2 (Platten ab 6 mm) über alumeco-service.de", "nummern": ["3.2315"]},
+ {"name": "EN AW-7075 T651", "E": 71000, "nu": 0.33, "dichte": 2.8, "stufen": [[12.5, 460, 540], [25, 470, 540], [50, 460, 530], [60, 440, 525], [80, 420, 495], [90, 390, 490], [100, 360, 460], [120, 300, 410]], "quelle": "EN 485-2:2008 (Platten ab 6 mm) über alumeco.at", "nummern": ["3.4365"]},
+ {"name": "EN-GJL-250", "sproede": true, "E": 110000, "nu": 0.26, "dichte": 7.2, "Rd": 840, "stufen": [[50, 0, 250], [100, 0, 220], [200, 0, 200]], "quelle": "EN 1561 über dossmann-eisengiesserei.de; E-Modul ist lastabhängig (103 bis 118 GPa), Druckfestigkeit nur Richtwert", "nummern": ["EN-GJL-250"]},
+ {"name": "EN-GJS-400-15", "E": 169000, "nu": 0.275, "dichte": 7.1, "stufen": [[30, 250, 400]], "quelle": "EN 1563 über ke-ag.de und totalmateria.com; über 30 mm Wanddicke keine geprüften Werte hinterlegt", "nummern": ["EN-GJS-400-15"]}
+]

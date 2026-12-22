@@ -1,0 +1,47 @@
+#!/bin/sh
+# Start von KupKon aus der AppImage: Server auf einem freien Port, dann der Browser.
+# Daten:  ~/.local/share/KupKon (oder $DATEN)    Berichte: ~/Dokumente/KupKon-Berichte (oder $ABLAGE)
+# Läuft KupKon schon, öffnet ein zweiter Start nur den Browser. Beenden: in KupKon Zahnrad › „KupKon beenden“.
+HIER="$(dirname "$(readlink -f "$0")")"
+export LD_LIBRARY_PATH="$HIER/usr/lib:$HIER/usr/local/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PATH="$HIER/usr/bin:$HIER/usr/local/bin:$PATH"
+export PYTHONHOME="$HIER/usr/local" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+export SCHRIFTEN="$HIER/usr/share/fonts/dejavu" CCX_VERSION="$HIER/usr/share/ccx-version" KUPKON_APPIMAGE=1
+export DATEN="${DATEN:-${XDG_DATA_HOME:-$HOME/.local/share}/KupKon}"
+DOKU="$(xdg-user-dir DOCUMENTS 2>/dev/null)"; [ -n "$DOKU" ] && [ "$DOKU" != "$HOME" ] || DOKU="$HOME/Dokumente"
+export ABLAGE="${ABLAGE:-$DOKU/KupKon-Berichte}" ABLAGE_ANZEIGE="${ABLAGE_ANZEIGE:-${ABLAGE:-$DOKU/KupKon-Berichte}}"
+mkdir -p "$DATEN" "$ABLAGE"
+PY="$HIER/usr/local/bin/python3"
+
+oeffnen() { xdg-open "$1" >/dev/null 2>&1 || echo "KupKon läuft: $1"; }
+
+# Schon gestartet? Dann nur den Browser öffnen.
+if [ -f "$DATEN/port" ]; then
+  ALT="$(cat "$DATEN/port")"
+  if "$PY" -c "import urllib.request,sys; sys.exit(0 if b'KupKon' in urllib.request.urlopen('http://127.0.0.1:$ALT/', timeout=2).read() else 1)" 2>/dev/null; then
+    oeffnen "http://127.0.0.1:$ALT/"; exit 0
+  fi
+fi
+
+PORT="$("$PY" -c "
+import socket
+for p in [8106, *range(8107, 8200), 0]:
+    s = socket.socket()
+    try:
+        s.bind(('127.0.0.1', p)); print(s.getsockname()[1]); break
+    except OSError: pass
+    finally: s.close()")"
+echo "$PORT" > "$DATEN/port"
+
+cd "$HIER/app" || exit 1
+"$PY" -m uvicorn main:app --host 127.0.0.1 --port "$PORT" --no-access-log &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null; rm -f "$DATEN/port"' INT TERM HUP
+"$PY" -c "
+import time, urllib.request
+for _ in range(240):
+    try: urllib.request.urlopen('http://127.0.0.1:$PORT/api/einlesen', timeout=1); break
+    except Exception: time.sleep(0.5)"
+[ -z "$KUPKON_OHNE_BROWSER" ] && oeffnen "http://127.0.0.1:$PORT/"
+wait $SERVER
+rm -f "$DATEN/port"
