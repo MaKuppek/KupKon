@@ -8,8 +8,6 @@ Festigkeitsberechnung für Konstrukteure, lokal auf dem eigenen Rechner. Teil al
 - **Baugruppen:** große STEP-Baugruppen werden in Teile zerlegt, mit Stückliste und 3D-Gesamtansicht; kleine Baugruppen mit Kontakt und Schraubenvorspannung
 - **DFMEA** nach AIAG-VDA, **PDF-Bericht**, Historie, Deutsch und Englisch
 
-Die Daten bleiben auf deinem Rechner. KupKon braucht kein Internet.
-
 ## Herunterladen und starten (Linux)
 
 1. Unter [Releases](../../releases) die Datei `KupKon-x86_64.AppImage` herunterladen.
